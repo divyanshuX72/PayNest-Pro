@@ -439,10 +439,12 @@ body {
     align-items: center;
     justify-content: center;
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
     background: var(--bg-body);
     position: relative;
-    overflow: hidden
+    overflow-x: hidden;
+    overflow-y: auto
 }
 
 .auth-bg-orb {

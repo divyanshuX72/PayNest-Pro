@@ -1,13 +1,11 @@
-# PayNest-Pro 
+# PayNest Pro
 
-# 💼 PayNest Pro
-
-![PHP](https://img.shields.io/badge/PHP-8.x-blue)
+![Node.js](https://img.shields.io/badge/Node.js-24.x-green)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Active-success)
 
-A modern **College Payroll Management System** developed using **PHP & MySQL** that automates staff payroll processing, attendance-based salary calculation, Excel import/export, dashboard analytics, and PDF salary slip generation.
+A college payroll management system built with Express and MySQL. It supports staff payroll, attendance-based salary calculations, Excel imports and exports, dashboard analytics, and PDF salary slips.
  
 ---
    
@@ -62,111 +60,41 @@ The platform supports real-time payroll tracking, monthly payroll cycles, and se
 
 ---
 
-# 🗂️ Folder Structure
+## Folder structure
 
-```bash
-PayNest-Pro/
-│
-├── assets/
-├── config/
-├── database/
-├── includes/
-├── uploads/
-├── templates/
-├── payroll/
-├── staff/
-├── auth/
-├── vendor/
-├── .env
-├── index.php
-└── README.md
-```
+| Path | Purpose |
+| --- | --- |
+| `src/app.js` | Express entry point for local runs and Vercel |
+| `src/config/` | MySQL connection and schema initialization |
+| `src/routes/`, `src/controllers/`, `src/models/`, `src/middleware/` | API and application logic |
+| `public/` | HTML pages, CSS and the sample Excel template |
+| `scripts/` | Local utilities such as `npm run template` |
+| `storage/` | Local database exports and generated salary slips, excluded from Git |
+| `vercel.json` | Vercel framework and dependency install settings |
 
----
+## Run locally
 
-# ⚙️ Installation Guide
+1. Install Node.js 24 and start your MySQL or MariaDB server. With XAMPP, start MySQL from its Control Panel.
+2. From the repository root, copy the environment template and install dependencies.
 
-## 1️⃣ Clone Repository
+   ```powershell
+   if (!(Test-Path .env)) { Copy-Item .env.example .env }
+   npm ci
+   ```
 
-```bash
-git clone https://github.com/divyanshuX72/paynest-pro.git
-```
+3. Set the database credentials and a strong `JWT_SECRET` in `.env`. Generate a secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Set `GEMINI_API_KEY` if you use the AI assistant.
+4. Run `npm start` and open [http://localhost:5000](http://localhost:5000). Use `npm run dev` for automatic restarts during development. Windows users can also run `start.bat` after configuring `.env`.
 
----
+The app creates missing tables on startup. Create the database first if your MySQL user lacks permission to create databases.
 
-## 2️⃣ Move Project to htdocs
+## Deploy to Vercel
 
-Move the project folder into:
+1. Create a MySQL database that Vercel can reach. For Hostinger, enable remote access in hPanel and use the remote MySQL hostname with the full database and username shown there. [Hostinger remote MySQL setup](https://www.hostinger.com/support/1583546-how-to-set-up-remote-mysql-access-in-hostinger/)
+2. Import this GitHub repository in Vercel. Use the repository root (`.`) as the **Root Directory**. The project uses the **Express** preset and `npm ci`. Leave custom Build Command and Output Directory overrides disabled. [Vercel Express deployment](https://vercel.com/docs/frameworks/backend/express)
+3. In **Settings → Environment Variables**, add `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` and `JWT_SECRET` for the deployment environment. Set `BASE_URL` to the public site URL for salary slip QR codes, and add `GEMINI_API_KEY` if you use the AI assistant.
+4. Deploy and open `/login.html` and `/api/test`. The health endpoint checks the Express runtime. Register or sign in through the login page to verify the database connection. The first database-backed request creates missing tables, so the database user needs schema permissions. Create an account through the app for a fresh hosted database.
 
-```bash
-xampp/htdocs/
-```
-
----
-
-## 3️⃣ Start Apache & MySQL
-
-Open **XAMPP Control Panel** and start:
-
-* Apache
-* MySQL
-
----
-
-## 4️⃣ Create Database
-
-Open:
-
-```bash
-http://localhost/phpmyadmin
-```
-
-Create database:
-
-```sql
-payroll_db_2
-```
-
----
-
-## 5️⃣ Import SQL File
-
-Import the provided SQL database file into:
-
-```sql
-payroll_db_2
-```
-
----
-
-## 6️⃣ Configure .env File
-
-Create `.env` file:
-
-```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=payroll_db_2
-```
-
----
-
-## 7️⃣ Install Composer Dependencies
-
-```bash
-composer install
-```
-
----
-
-## 8️⃣ Run Project
-
-Open browser:
-
-```bash
-http://localhost/paynest-pro
-```
+Vercel serves the pages in `public/` from the same domain as the API. Salary slip downloads can be rebuilt from MySQL when the function's temporary copy is unavailable. The default request and response limit for Vercel Functions is 4.5 MB, including multipart overhead on Excel uploads. [Vercel Functions limits](https://vercel.com/docs/functions/limitations)
 
 ---
 
@@ -212,7 +140,7 @@ The system automatically generates professional salary slips in PDF format with:
 
 Powered using:
 
-* Dompdf
+* PDFKit
 
 ---
 
@@ -307,4 +235,4 @@ If you like this project:
 
 ---
 
-Made with ❤️ using PHP & MySQL  
+Made with Node.js, Express and MySQL.

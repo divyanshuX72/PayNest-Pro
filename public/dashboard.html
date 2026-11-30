@@ -43,7 +43,7 @@
                     <span class="update-dot"></span>
                     <span>—</span>
                 </div>
-                <span style="color:var(--text-muted);font-size:.82rem">Welcome, Admin</span>
+                <span id="workspaceBadge" style="color:var(--text-muted);font-size:.82rem">Welcome</span>
             </div>
         </header>
 
@@ -180,7 +180,28 @@
         const token = localStorage.getItem('token');
         if (!token) window.location.href = '/login.html';
 
-        function logout() { localStorage.removeItem('token'); window.location.href = '/login.html'; }
+        function logout() { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = '/login.html'; }
+
+        async function loadWorkspaceInfo() {
+            const badge = document.getElementById('workspaceBadge');
+            try {
+                const cached = JSON.parse(localStorage.getItem('user') || 'null');
+                if (cached && badge) {
+                    badge.innerHTML = `👤 <strong style="color:var(--text-bright)">${cached.name || cached.email}</strong> <span style="opacity:.7">(${cached.email})</span>`;
+                }
+                const res = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + token } });
+                if (res.status === 401) { logout(); return; }
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.user) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        if (badge) {
+                            badge.innerHTML = `👤 <strong style="color:var(--text-bright)">${data.user.name || data.user.email}</strong> <span style="opacity:.7">(${data.user.email})</span>`;
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active'); }
         function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('active'); }
 
@@ -498,6 +519,7 @@
             } catch (e) { console.error('Dashboard load error:', e); }
         }
 
+        loadWorkspaceInfo();
         loadDashboard();
     </script>
 </body>
