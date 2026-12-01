@@ -3,9 +3,13 @@
 ![Node.js](https://img.shields.io/badge/Node.js-24.x-green)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-success)
+[![Status: Deployed](https://img.shields.io/badge/Status-Deployed-success)](https://paynest.techdwar.com)
 
 A college payroll management system built with Express and MySQL. It supports staff payroll, attendance-based salary calculations, Excel imports and exports, dashboard analytics, and PDF salary slips.
+
+## Live Deployment
+
+PayNest Pro is now deployed and available at **[paynest.techdwar.com](https://paynest.techdwar.com)**.
  
 ---
    
